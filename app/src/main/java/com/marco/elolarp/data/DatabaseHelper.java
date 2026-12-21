@@ -289,6 +289,71 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return result != -1;
     }
 
+    public GameRecord getGameById(String gameUrlId) {
+        if (gameUrlId == null || gameUrlId.trim().isEmpty()) {
+            return null;
+        }
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM " + TABLE_GAMES + " WHERE game_url_id = ?",
+                new String[]{gameUrlId.trim()});
+        GameRecord game = null;
+        if (cursor.moveToFirst()) {
+            game = cursorToGame(cursor);
+        }
+        cursor.close();
+        return game;
+    }
+
+    /**
+     * Backfills precomputed PGN clock metrics for cached live games synced before Stage 3.
+     */
+    public int recomputeMissingClockMetrics() {
+        SQLiteDatabase db = getWritableDatabase();
+        List<GameRecord> pending = new ArrayList<>();
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM " + TABLE_GAMES
+                        + " WHERE total_moves_white = 0 AND total_moves_black = 0"
+                        + " AND pgn IS NOT NULL AND pgn != ''"
+                        + " AND LOWER(COALESCE(time_class, '')) != 'daily'",
+                null);
+        while (cursor.moveToNext()) {
+            pending.add(cursorToGame(cursor));
+        }
+        cursor.close();
+
+        if (pending.isEmpty()) {
+            return 0;
+        }
+
+        int updated = 0;
+        db.beginTransaction();
+        try {
+            for (GameRecord g : pending) {
+                PgnAnalyzer.applyToGameRecord(g);
+                if (g.getTotalMovesWhite() > 0 || g.getTotalMovesBlack() > 0) {
+                    ContentValues cv = new ContentValues();
+                    cv.put("avg_opening_sec_white", g.getAvgOpeningSecWhite());
+                    cv.put("avg_mid_sec_white", g.getAvgMidSecWhite());
+                    cv.put("avg_end_sec_white", g.getAvgEndSecWhite());
+                    cv.put("panic_moves_white", g.getPanicMovesWhite());
+                    cv.put("total_moves_white", g.getTotalMovesWhite());
+                    cv.put("avg_opening_sec_black", g.getAvgOpeningSecBlack());
+                    cv.put("avg_mid_sec_black", g.getAvgMidSecBlack());
+                    cv.put("avg_end_sec_black", g.getAvgEndSecBlack());
+                    cv.put("panic_moves_black", g.getPanicMovesBlack());
+                    cv.put("total_moves_black", g.getTotalMovesBlack());
+                    db.update(TABLE_GAMES, cv, "game_url_id = ?", new String[]{g.getGameUrlId()});
+                    updated++;
+                }
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+        return updated;
+    }
+
     public int getGameCountForPlayer(String username) {
         if (username == null || username.trim().isEmpty()) {
             return 0;

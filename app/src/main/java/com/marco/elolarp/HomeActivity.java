@@ -26,6 +26,7 @@ import com.marco.elolarp.data.DatabaseHelper;
 import com.marco.elolarp.data.PrefsHelper;
 import com.marco.elolarp.model.Circle;
 import com.marco.elolarp.model.Player;
+import com.marco.elolarp.network.ChessApiClient;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -65,6 +66,9 @@ public class HomeActivity extends AppCompatActivity {
 
         initViews();
         setupNavigation();
+
+        // Backfill PGN clock metrics in the background for any games cached before Stage 3
+        ChessApiClient.getInstance().getSerialExecutor().execute(() -> dbHelper.recomputeMissingClockMetrics());
     }
 
     @Override

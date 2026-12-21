@@ -98,6 +98,9 @@ public class CircleAwardsFragment extends Fragment {
         String panicWinner = null;
         double maxPanicPct = 0.0;
 
+        String fastestWinner = null;
+        double fastestAvgSec = Double.MAX_VALUE;
+
         ZoneId localZone = ZoneId.systemDefault();
 
         for (Player p : members) {
@@ -112,6 +115,8 @@ public class CircleAwardsFragment extends Fragment {
             int nightGames = 0;
             int panicMoves = 0;
             int totalMoves = 0;
+            double paceSum = 0.0;
+            int paceGames = 0;
 
             for (GameRecord g : games) {
                 boolean isWhite = u.equals(g.getWhiteUsername());
@@ -128,8 +133,24 @@ public class CircleAwardsFragment extends Fragment {
                     }
                 }
 
+                int myMoves = isWhite ? g.getTotalMovesWhite() : g.getTotalMovesBlack();
                 panicMoves += isWhite ? g.getPanicMovesWhite() : g.getPanicMovesBlack();
-                totalMoves += isWhite ? g.getTotalMovesWhite() : g.getTotalMovesBlack();
+                totalMoves += myMoves;
+
+                if (myMoves > 0) {
+                    double o = isWhite ? g.getAvgOpeningSecWhite() : g.getAvgOpeningSecBlack();
+                    double m = isWhite ? g.getAvgMidSecWhite() : g.getAvgMidSecBlack();
+                    double e = isWhite ? g.getAvgEndSecWhite() : g.getAvgEndSecBlack();
+                    double sumPhases = 0;
+                    int cntPhases = 0;
+                    if (o > 0) { sumPhases += o; cntPhases++; }
+                    if (m > 0) { sumPhases += m; cntPhases++; }
+                    if (e > 0) { sumPhases += e; cntPhases++; }
+                    if (cntPhases > 0) {
+                        paceSum += (sumPhases / cntPhases);
+                        paceGames++;
+                    }
+                }
             }
 
             if (timeouts > maxTimeouts) {
@@ -147,24 +168,34 @@ public class CircleAwardsFragment extends Fragment {
                     panicWinner = u;
                 }
             }
+            if (paceGames >= 3) {
+                double avg = paceSum / paceGames;
+                if (avg < fastestAvgSec) {
+                    fastestAvgSec = avg;
+                    fastestWinner = u;
+                }
+            }
         }
 
         List<SimpleStatRowAdapter.StatRow> rows = new ArrayList<>();
         if (peakWinner != null && peakScore > 0) {
             rows.add(new SimpleStatRowAdapter.StatRow("", "Highest Peak", peakWinner + " (all formats)", String.valueOf(peakScore)));
         }
-        rows.add(new SimpleStatRowAdapter.StatRow("", "Most Active",
-                activeWinner != null ? activeWinner : "Sync archives to calculate",
-                activeWinner != null ? maxGames + " games" : "--"));
+        rows.add(new SimpleStatRowAdapter.StatRow("", "Fastest Hand",
+                fastestWinner != null ? fastestWinner + " avg move speed" : "Sync live games to calculate",
+                fastestWinner != null ? String.format(Locale.US, "%.1fs", fastestAvgSec) : "--"));
+        rows.add(new SimpleStatRowAdapter.StatRow("", "Worst Time Trouble",
+                panicWinner != null ? panicWinner + " panic move rate" : "Sync live games to calculate",
+                panicWinner != null ? String.format(Locale.US, "%.1f%%", maxPanicPct) : "--"));
         rows.add(new SimpleStatRowAdapter.StatRow("", "Most Timeouts",
                 timeoutWinner != null ? timeoutWinner + " flagged on clock" : "No timeout losses synced",
                 timeoutWinner != null ? maxTimeouts + "x" : "--"));
         rows.add(new SimpleStatRowAdapter.StatRow("", "Late-Night Warrior",
                 nightWinner != null ? nightWinner + " (22:00-05:00 local)" : "No live games synced",
                 nightWinner != null ? maxNightGames + " games" : "--"));
-        rows.add(new SimpleStatRowAdapter.StatRow("", "Worst Time Trouble",
-                panicWinner != null ? panicWinner + " panic move rate" : "Requires PGN clock analysis",
-                panicWinner != null ? String.format(Locale.US, "%.1f%%", maxPanicPct) : "--"));
+        rows.add(new SimpleStatRowAdapter.StatRow("", "Most Active",
+                activeWinner != null ? activeWinner : "Sync archives to calculate",
+                activeWinner != null ? maxGames + " games" : "--"));
 
         layoutEmptyState.setVisibility(View.GONE);
         rvStatList.setVisibility(View.VISIBLE);
