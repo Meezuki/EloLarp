@@ -22,9 +22,11 @@ import com.bumptech.glide.Glide;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.marco.elolarp.adapter.CirclePreviewAdapter;
+import com.marco.elolarp.data.AnalyticsEngine;
 import com.marco.elolarp.data.DatabaseHelper;
 import com.marco.elolarp.data.PrefsHelper;
 import com.marco.elolarp.model.Circle;
+import com.marco.elolarp.model.GameRecord;
 import com.marco.elolarp.model.Player;
 import com.marco.elolarp.network.ChessApiClient;
 
@@ -39,7 +41,7 @@ public class HomeActivity extends AppCompatActivity {
     private MaterialCardView btnHeaderSearch;
     private LinearLayout layoutPinnedContent, layoutPinnedEmpty;
     private ImageView imgPinnedAvatar;
-    private TextView tvPinnedTitleBadge, tvPinnedName, tvPinnedGamesCount;
+    private TextView tvPinnedTitleBadge, tvPinnedName, tvPinnedGamesCount, tvPinnedPeakBadge;
     private TextView tvPinnedRapid, tvPinnedBlitz, tvPinnedBullet;
     private MaterialButton btnFindPlayerEmpty;
 
@@ -86,6 +88,7 @@ public class HomeActivity extends AppCompatActivity {
         tvPinnedTitleBadge = findViewById(R.id.tvPinnedTitleBadge);
         tvPinnedName = findViewById(R.id.tvPinnedName);
         tvPinnedGamesCount = findViewById(R.id.tvPinnedGamesCount);
+        tvPinnedPeakBadge = findViewById(R.id.tvPinnedPeakBadge);
         tvPinnedRapid = findViewById(R.id.tvPinnedRapid);
         tvPinnedBlitz = findViewById(R.id.tvPinnedBlitz);
         tvPinnedBullet = findViewById(R.id.tvPinnedBullet);
@@ -139,8 +142,20 @@ public class HomeActivity extends AppCompatActivity {
             tvPinnedBlitz.setText(formatRating(pinnedPlayer.getBlitzRating()));
             tvPinnedBullet.setText(formatRating(pinnedPlayer.getBulletRating()));
 
-            int cachedGames = dbHelper.getGameCountForPlayer(pinnedPlayer.getUsername());
-            tvPinnedGamesCount.setText(cachedGames + " synced games");
+            List<GameRecord> pinnedGames = dbHelper.getGamesForPlayer(pinnedPlayer.getUsername());
+            tvPinnedGamesCount.setText(pinnedGames.size() + " synced games");
+
+            AnalyticsEngine.BrainHoursResult bh = AnalyticsEngine.computeBrainHours(
+                    pinnedPlayer.getUsername(), pinnedGames, "all");
+            if (bh.peakBucket != null) {
+                tvPinnedPeakBadge.setText(String.format(java.util.Locale.US, "Peak: %s %.0f%%",
+                        bh.peakBucket.label, bh.peakBucket.winRate()));
+                tvPinnedPeakBadge.setVisibility(View.VISIBLE);
+                tvPinnedPeakBadge.setOnClickListener(v ->
+                        startActivity(new Intent(HomeActivity.this, BrainHoursActivity.class)));
+            } else {
+                tvPinnedPeakBadge.setVisibility(View.GONE);
+            }
 
             if (pinnedPlayer.getAvatarUrl() != null && !pinnedPlayer.getAvatarUrl().isEmpty()) {
                 Glide.with(this)

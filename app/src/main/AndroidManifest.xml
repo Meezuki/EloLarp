@@ -14,6 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.EloLarp">
 
+        <!-- 1. Home Dashboard (Launcher) -->
         <activity
             android:name=".HomeActivity"
             android:exported="true"
@@ -25,38 +26,51 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".PlayerLookupActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
+        <!-- 2. Circle Ranking (4 Tabs + Share/Import) -->
         <activity
             android:name=".CircleRankingActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- 3. Circle Rivalry (H2H Matrix + Duel History) -->
         <activity
-            android:name=".ArchiveSyncActivity"
+            android:name=".CircleRivalryActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- 4. Scout Report (Pre-Game Dossier) -->
+        <activity
+            android:name=".ScoutReportActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 5. Brain Hours (365-Day Heatmap + Peak Hours) -->
         <activity
             android:name=".BrainHoursActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- 6. Clock Analyzer (Phase Pace + Time Panic) -->
         <activity
             android:name=".ClockAnalyzerActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- 7. Game Detail (Per-Move Clock Curve + Biggest Tank) -->
         <activity
             android:name=".GameDetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- 8. Archive Sync (Serial Monthly Queue + PGN Export) -->
         <activity
-            android:name=".ScoutReportActivity"
+            android:name=".ArchiveSyncActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 9. Player Lookup (Search + Quick Actions) -->
+        <activity
+            android:name=".PlayerLookupActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 

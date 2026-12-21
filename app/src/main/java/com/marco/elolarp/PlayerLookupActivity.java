@@ -1,5 +1,6 @@
 package com.marco.elolarp;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -40,7 +41,7 @@ public class PlayerLookupActivity extends AppCompatActivity {
 
     private MaterialCardView btnBack, layoutResultCard;
     private EditText edtUsername;
-    private MaterialButton btnSearch, btnPinAccount, btnAddToCircle;
+    private MaterialButton btnSearch, btnPinAccount, btnAddToCircle, btnScoutNow, btnSyncPlayerArchives;
     private TextView chipGotham, chipBluelols, chipWs7788;
 
     private LinearLayout layoutLoading;
@@ -111,6 +112,8 @@ public class PlayerLookupActivity extends AppCompatActivity {
 
         btnPinAccount = findViewById(R.id.btnPinAccount);
         btnAddToCircle = findViewById(R.id.btnAddToCircle);
+        btnScoutNow = findViewById(R.id.btnScoutNow);
+        btnSyncPlayerArchives = findViewById(R.id.btnSyncPlayerArchives);
     }
 
     private void setupListeners() {
@@ -151,6 +154,22 @@ public class PlayerLookupActivity extends AppCompatActivity {
             Circle circle = dbHelper.getCircleById(circleId);
             String circleName = circle != null ? circle.getName() : "Circle";
             Toast.makeText(this, "Added " + currentPlayer.getUsername() + " to " + circleName + ".", Toast.LENGTH_SHORT).show();
+        });
+
+        btnScoutNow.setOnClickListener(v -> {
+            if (currentPlayer == null) return;
+            dbHelper.upsertPlayer(currentPlayer);
+            Intent intent = new Intent(this, ScoutReportActivity.class);
+            intent.putExtra(ScoutReportActivity.EXTRA_USERNAME, currentPlayer.getUsername());
+            startActivity(intent);
+        });
+
+        btnSyncPlayerArchives.setOnClickListener(v -> {
+            if (currentPlayer == null) return;
+            dbHelper.upsertPlayer(currentPlayer);
+            Intent intent = new Intent(this, ArchiveSyncActivity.class);
+            intent.putExtra(ArchiveSyncActivity.EXTRA_USERNAME, currentPlayer.getUsername());
+            startActivity(intent);
         });
     }
 

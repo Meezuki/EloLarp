@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.marco.elolarp.ArchiveSyncActivity;
+import com.marco.elolarp.CircleRivalryActivity;
 import com.marco.elolarp.R;
 import com.marco.elolarp.adapter.SimpleStatRowAdapter;
 import com.marco.elolarp.data.DatabaseHelper;
@@ -80,7 +81,7 @@ public class CircleH2HFragment extends Fragment {
         btnEmptyAction.setOnClickListener(v -> startActivity(new Intent(requireContext(), ArchiveSyncActivity.class)));
         btnSecondaryFooter.setVisibility(View.VISIBLE);
         btnSecondaryFooter.setOnClickListener(v ->
-                Toast.makeText(requireContext(), "Rivalry Matrix will be built in Stage 5.", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(requireContext(), CircleRivalryActivity.class)));
 
         refreshData();
         return view;
