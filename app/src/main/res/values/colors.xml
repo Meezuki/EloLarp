@@ -10,9 +10,9 @@
     <color name="border_hairline">#FFE6E5E0</color>
     <color name="divider_subtle">#FFECEBE6</color>
 
-    <!-- Single Accent Color (Athletic Orange) -->
-    <color name="accent_primary">#FFFC4C02</color>
-    <color name="accent_primary_soft">#FFFFF2EC</color>
+    <!-- Single Accent Color (Matched Logo Green) -->
+    <color name="accent_primary">#FF5B8F29</color>
+    <color name="accent_primary_soft">#FFF1F7EA</color>
 
     <!-- Ink Typography -->
     <color name="text_primary">#FF141413</color>

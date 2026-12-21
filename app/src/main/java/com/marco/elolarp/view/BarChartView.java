@@ -66,7 +66,7 @@ public class BarChartView extends View {
         gridPaint.setStrokeWidth(1f * density);
 
         barPaint.setColor(ContextCompat.getColor(context, R.color.accent_primary));
-        barMutedPaint.setColor(0xFFFFB291); // Soft warm orange for secondary bars
+        barMutedPaint.setColor(0xFFB3DC88); // Soft logo green for secondary bars
 
         labelPaint.setColor(ContextCompat.getColor(context, R.color.text_secondary));
         labelPaint.setTextSize(11.5f * density);

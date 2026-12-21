@@ -72,12 +72,12 @@ public class HeatmapAdapter extends RecyclerView.Adapter<HeatmapAdapter.ViewHold
             if (net <= -3) return 0xFFB83A3A;     // Strong negative day
             return 0xFFE69898;                    // Light negative day
         } else {
-            // Volume mode: Strava orange intensity ramp
+            // Volume mode: matched logo green intensity ramp
             float ratio = (float) day.games / Math.max(4, Math.min(maxDailyGames, 16));
-            if (ratio >= 0.75f) return 0xFFFC4C02;
-            if (ratio >= 0.45f) return 0xFFFF7F4D;
-            if (ratio >= 0.20f) return 0xFFFFB494;
-            return 0xFFFFDCCB;
+            if (ratio >= 0.75f) return 0xFF5B8F29;
+            if (ratio >= 0.45f) return 0xFF7FB44C;
+            if (ratio >= 0.20f) return 0xFFB3DC88;
+            return 0xFFDDF0C8;
         }
     }
 

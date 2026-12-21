@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Android-10%2B_(API_29)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 10+ (API 29)" />
   <img src="https://img.shields.io/badge/Java-11-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 11" />
   <img src="https://img.shields.io/badge/Chess.com-PubAPI-769656?style=for-the-badge&logo=chessdotcom&logoColor=white" alt="Chess.com PubAPI" />
-  <img src="https://img.shields.io/github/last-commit/Meezuki/EloLarp?style=for-the-badge&color=FC4C02" alt="Last Commit" />
+  <img src="https://img.shields.io/github/last-commit/Meezuki/EloLarp?style=for-the-badge&color=5B8F29" alt="Last Commit" />
 </p>
 
 <p>

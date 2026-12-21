@@ -6,8 +6,8 @@
 - Use Material 3 components (`MaterialCardView`, `MaterialButton`, `TabLayout`, `RecyclerView`).
 - Never use raw emoji or ASCII symbols as icons; always use crisp 24dp vector drawables (`res/drawable/ic_*.xml`, stroke-based Material/Lucide style).
 
-## Visual Direction: Light Paper & Ink (Minimalist Athletic Analytics)
-Inspired by clean light-mode fitness/stats trackers (e.g., Strava): bright neutral paper canvas, crisp white cards with hairline borders, bold tabular figures, and one restrained orange accent.
+## Visual Direction: Light Paper & Ink (Minimalist Logo Green)
+Inspired by clean light-mode fitness/stats trackers (e.g., Strava): bright neutral paper canvas, crisp white cards with hairline borders, bold tabular figures, and one restrained leaf-green accent matched to the EloLarp logo (`#7FB44C`).
 
 ### Color Palette (`res/values/colors.xml`)
 - **Canvas / Window Background (`bg_canvas`):** `#F5F5F2` (warm off-white)
@@ -18,8 +18,8 @@ Inspired by clean light-mode fitness/stats trackers (e.g., Strava): bright neutr
 - **Primary Ink (`text_primary`):** `#141413`
 - **Secondary Text (`text_secondary`):** `#666660`
 - **Muted Caption (`text_muted`):** `#8E8E87`
-- **Single Accent Color (`accent_primary`):** `#FC4C02` (athletic orange, used sparingly for primary CTAs, active chips, active tabs, and primary chart lines)
-- **Soft Accent Tint (`accent_primary_soft`):** `#FFF2EC` (used for active chip fills, primary icon tile, and chart area fills)
+- **Single Accent Color (`accent_primary`):** `#5B8F29` (deep matched logo green for crisp contrast on buttons, active chips, active tabs, and primary chart lines; pairs with `#7FB44C` logo green mid-tones)
+- **Soft Accent Tint (`accent_primary_soft`):** `#F1F7EA` (used for active chip fills, primary icon tile, and chart area fills)
 - **Semantic Data Colors (data/metrics only, never decorative UI chrome):**
   - Win / Positive (`data_win`): `#1F7A4D`
   - Loss / Error (`data_loss`): `#B83A3A` (with soft error background `#FDF2F2` / border `#F5D0D0`)
@@ -57,7 +57,7 @@ Inspired by clean light-mode fitness/stats trackers (e.g., Strava): bright neutr
    - Secondary CTA: Outlined `MaterialButton` (`Widget.Material3.Button.OutlinedButton`, `strokeColor="@color/border_hairline"`, `strokeWidth="1dp"`, `#141413` text, `cornerRadius="10dp"`, `48dp` height).
 3. **Filter / Preset Chips:**
    - Idle: `bg_chip_idle` (`#FFFFFF` fill, `1dp` `#E6E5E0` stroke, `10dp` radius, `#141413` text).
-   - Active: `bg_chip_active` (`#FFF2EC` fill, `1dp` `#FC4C02` stroke, `10dp` radius, `#FC4C02` text).
+   - Active: `bg_chip_active` (`#F1F7EA` fill, `1dp` `#5B8F29` stroke, `10dp` radius, `#5B8F29` text).
 4. **Stat Blocks:**
    - Flat horizontal columns or hairline-divided 2x2 tables inside a single `MaterialCardView` (small gray label on top, large bold tabular number below).
 5. **List Rows (Circle Members, Game History, Sync Items):**
@@ -68,4 +68,4 @@ Inspired by clean light-mode fitness/stats trackers (e.g., Strava): bright neutr
    - Centered `11sp` `#8E8E87` non-affiliation notice with comfortable bottom breathing room.
 
 ## Future Screens Guideline (Stages 2–5)
-Every new Activity (`CircleRankingActivity`, `CircleRivalryActivity`, `ScoutReportActivity`, `BrainHoursActivity`, `ClockAnalyzerActivity`, `GameDetailActivity`, `ArchiveSyncActivity`) must reuse this exact palette, typography, vector icon style, flat card + hairline pattern, and light system bar setup. Charts and heatmaps should use white card containers, `#ECEBE6` gridlines, `#FC4C02` primary series with soft `#FFF2EC` fills, and `#1F7A4D` / `#B83A3A` only for win/loss data encoding.
+Every new Activity (`CircleRankingActivity`, `CircleRivalryActivity`, `ScoutReportActivity`, `BrainHoursActivity`, `ClockAnalyzerActivity`, `GameDetailActivity`, `ArchiveSyncActivity`) must reuse this exact palette, typography, vector icon style, flat card + hairline pattern, and light system bar setup. Charts and heatmaps should use white card containers, `#ECEBE6` gridlines, `#5B8F29` / `#7FB44C` primary series with soft `#F1F7EA` fills, and `#1F7A4D` / `#B83A3A` only for win/loss data encoding.

@@ -251,7 +251,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:gravity="center"
-                    android:text="Orange: White · Dark: Black · Dashed: Panic line"
+                    android:text="Green: White · Dark: Black · Dashed: Panic line"
                     android:textColor="@color/text_muted"
                     android:textSize="11sp" />
             </LinearLayout>

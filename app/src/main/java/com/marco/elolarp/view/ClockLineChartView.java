@@ -179,7 +179,7 @@ public class ClockLineChartView extends View {
 
             whiteFillPaint.setShader(new LinearGradient(
                     0, padTop, 0, padTop + chartH,
-                    0x38FC4C02, 0x05FC4C02, Shader.TileMode.CLAMP));
+                    0x3A7FB44C, 0x067FB44C, Shader.TileMode.CLAMP));
             canvas.drawPath(whiteFillPath, whiteFillPaint);
             canvas.drawPath(whitePath, whiteLinePaint);
         }
