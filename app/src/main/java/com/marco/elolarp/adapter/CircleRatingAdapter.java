@@ -13,8 +13,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.marco.elolarp.PlayerLookupActivity;
 import com.marco.elolarp.R;
+import com.marco.elolarp.ScoutReportActivity;
 import com.marco.elolarp.model.Player;
 
 import java.util.List;
@@ -71,8 +71,8 @@ public class CircleRatingAdapter extends RecyclerView.Adapter<CircleRatingAdapte
         holder.dividerRow.setVisibility(position == players.size() - 1 ? View.GONE : View.VISIBLE);
 
         holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(context, PlayerLookupActivity.class);
-            intent.putExtra(PlayerLookupActivity.EXTRA_USERNAME, p.getUsername());
+            Intent intent = new Intent(context, ScoutReportActivity.class);
+            intent.putExtra(ScoutReportActivity.EXTRA_USERNAME, p.getUsername());
             context.startActivity(intent);
         });
 

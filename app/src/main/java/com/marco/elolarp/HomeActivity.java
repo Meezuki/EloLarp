@@ -113,9 +113,9 @@ public class HomeActivity extends AppCompatActivity {
         btnFindPlayerEmpty.setOnClickListener(openLookup);
 
         cardNavCircle.setOnClickListener(v -> startActivity(new Intent(HomeActivity.this, CircleRankingActivity.class)));
-        cardNavScout.setOnClickListener(v -> showStageToast("Scout Report"));
-        cardNavBrainHours.setOnClickListener(v -> showStageToast("Brain Hours"));
-        cardNavClock.setOnClickListener(v -> showStageToast("Clock Analyzer"));
+        cardNavScout.setOnClickListener(v -> startActivity(new Intent(HomeActivity.this, ScoutReportActivity.class)));
+        cardNavBrainHours.setOnClickListener(v -> startActivity(new Intent(HomeActivity.this, BrainHoursActivity.class)));
+        cardNavClock.setOnClickListener(v -> startActivity(new Intent(HomeActivity.this, ClockAnalyzerActivity.class)));
         cardNavArchive.setOnClickListener(v -> startActivity(new Intent(HomeActivity.this, ArchiveSyncActivity.class)));
     }
 
