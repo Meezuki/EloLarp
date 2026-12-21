@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">EloLarp</string>
+    <string name="app_subtitle">Chess stats &amp; circle rankings</string>
+    <string name="disclaimer_non_affiliation">Unofficial companion app using public Chess.com data. Not affiliated with Chess.com.</string>
 </resources>
